@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>为为和文文共祝曾雨桐21岁生日快乐！！！ </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: radial-gradient(circle at center, #fff 0%, #f8f8f8 100%);
+            background-image: url('https://s3.bmp.ovh/imgs/2025/12/17/016215f826111fff.png');
+            background-size: cover;
+            background-position: center;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px 0;
+            overflow-x: auto;
+        }
+        .img-container {
+            position: relative;
+            z-index: 1;
+            width: auto;
+            height: auto;
+            max-width: 95%;
+            padding: 8px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        .img-container img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        .effect-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .falling-item {
+            position: absolute;
+            top: -50px;
+            animation: fall ease-in-out infinite;
+            opacity: 0.8;
+            animation-timing-function: cubic-bezier(0.3, 0.1, 0.7, 0.9);
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); }
+            50% { transform: translateY(50vh) rotate(180deg) translateX(15px); }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="img-container">
+        <img src="https://s3.bmp.ovh/imgs/2025/12/17/016215f826111fff.png" alt="目标图片">
+    </div>
+    <div class="effect-container" id="effectContainer"></div>
+
+    <script>
+        // 新增多种元素，种类更丰富
+        const itemTypes = [
+            { icon: '🍬', sizeMin: 16, sizeMax: 28, durationMin: 5, durationMax: 8 },
+            { icon: '🎁', sizeMin: 20, sizeMax: 32, durationMin: 6, durationMax: 9 },
+            { icon: '🌸', sizeMin: 14, sizeMax: 24, durationMin: 4, durationMax: 7 },
+            { icon: '🍭', sizeMin: 18, sizeMax: 30, durationMin: 5.5, durationMax: 8.5 },
+            { icon: '🎀', sizeMin: 15, sizeMax: 26, durationMin: 4.5, durationMax: 7.5 },
+            { icon: '🍪', sizeMin: 16, sizeMax: 26, durationMin: 5, durationMax: 8 },
+            { icon: '🍫', sizeMin: 16, sizeMax: 26, durationMin: 5, durationMax: 8 },
+            { icon: '🌹', sizeMin: 14, sizeMax: 24, durationMin: 4.5, durationMax: 7.5 },
+            { icon: '🍩', sizeMin: 17, sizeMax: 28, durationMin: 5.5, durationMax: 8.5 },
+            { icon: '🎂', sizeMin: 19, sizeMax: 30, durationMin: 6, durationMax: 9 }
+        ];
+        const container = document.getElementById('effectContainer');
+        const maxItems = 45; // 数量增加到45，更丰富但不拥挤
+
+        function createFallingItems() {
+            if (document.querySelectorAll('.falling-item').length >= maxItems) return;
+            // 每次生成1-2个，兼顾密度和轻盈
+            const count = Math.floor(Math.random() * 2) + 1;
+            for (let i = 0; i < count; i++) {
+                const randomType = itemTypes[Math.floor(Math.random() * itemTypes.length)];
+                const item = document.createElement('div');
+                item.className = 'falling-item';
+                item.textContent = randomType.icon;
+
+                const size = Math.random() * (randomType.sizeMax - randomType.sizeMin) + randomType.sizeMin;
+                item.style.fontSize = `${size}px`;
+                item.style.left = `${Math.random() * 100}%`;
+                const duration = Math.random() * (randomType.durationMax - randomType.durationMin) + randomType.durationMin;
+                item.style.animationDuration = `${duration}s`;
+                item.style.color = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD', '#FFB6C1'][Math.floor(Math.random() * 7)];
+
+                container.appendChild(item);
+                setTimeout(() => item.remove(), duration * 1000);
+            }
+        }
+
+        // 生成间隔缩短，增加丰富度
+        setInterval(createFallingItems, 220);
+    </script>
+</body>
+</html>
